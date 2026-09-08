@@ -214,6 +214,7 @@ namespace Gameplay.Orders
             _orderPoints[orderPointIndex].CheckMark.Play();
             _orderPoints[orderPointIndex].Icon.color = _darkenedColor;
             _orderPoints[orderPointIndex].SetActiveAvailableMark(false);
+            _orderPoints[orderPointIndex].SetActiveHighlightParticle(false);
             _orders[orderPointIndex] = null;
             return true;
         }

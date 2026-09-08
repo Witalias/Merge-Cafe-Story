@@ -11,7 +11,6 @@ namespace UI
 {
     public class ScreenInfoWindow : MonoBehaviour
     {
-        [SerializeField] private bool _enabled;
         [SerializeField] private GameObject _content;
         [SerializeField] private Image _icon;
         [SerializeField] private TextMeshProUGUI _title;
@@ -29,7 +28,6 @@ namespace UI
         private int _rewardLevel;
 
         public static event Action<ItemStorage> AddItemInQueue;
-        public static event Action AchivementRewardGetted;
 
         public void ShowUpgradedGenerator(ItemStorage generator, float delay)
         {
@@ -67,7 +65,7 @@ namespace UI
 
         public IEnumerator Show(Sprite icon, string text, ItemType rewardItem, int rewardLevel, float delay, string level = "")
         {
-            if (!_enabled)
+            if (!GameStorage.Instance.EnableSDK)
                 yield break;
 
             yield return new WaitForSeconds(delay);
@@ -100,7 +98,7 @@ namespace UI
             _content.SetActive(false);
             Time.timeScale = 1f;
             if (_shareToggle.isOn)
-                GiveReward();
+                AdManager.Instance.ShowRewarded(GiveReward);
         }
 
         private void GiveReward()
@@ -112,7 +110,6 @@ namespace UI
             else
                 randomCell.CreateItem(item, _rewardIcon.transform.position);
             item.UnlockFirstly();
-            AchivementRewardGetted?.Invoke();
         }
     }
 }

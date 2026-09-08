@@ -72,7 +72,7 @@ namespace Service
             {
                 yield return new WaitForSeconds(2f);
                 if (!_audioSource.isPlaying)
-                    StartCoroutine(Finish());
+                    yield return StartCoroutine(Finish());
             }
         }
 
@@ -80,7 +80,7 @@ namespace Service
         {
             if (++_currentIndex >= _musicDictionary[_currentMusic].Length)
                 _currentIndex = 0;
-            yield return new WaitForSeconds(0f);
+            yield return new WaitForSeconds(30f);
             if (!_audioSource.isPlaying)
                 PlayMusic(_currentIndex);
         }

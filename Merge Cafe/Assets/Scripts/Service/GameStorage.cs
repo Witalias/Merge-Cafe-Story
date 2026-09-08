@@ -21,6 +21,7 @@ namespace Service
 
         [Header("Settings")]
         [SerializeField] private bool _loadData = false;
+        [SerializeField] private bool _enableSDK = false;
         [SerializeField] private bool _cheats = false;
         [SerializeField] private int _starsCount = 0;
         [SerializeField] private int _brilliantsCount = 0;
@@ -59,6 +60,8 @@ namespace Service
         public Language Language { get; set; } = Language.English;
 
         public bool LoadData { get => _loadData; }
+
+        public bool EnableSDK => _enableSDK;
 
         public bool Cheats { get => _cheats; }
 
@@ -291,11 +294,14 @@ namespace Service
             else
                 Destroy(gameObject);
 
-            Language = YandexGame.EnvironmentData.language switch
+            if (_enableSDK)
             {
-                "ru" => Language.Russian,
-                _ => Language.English,
-            };
+                Language = YandexGame.EnvironmentData.language switch
+                {
+                    "ru" => Language.Russian,
+                    _ => Language.English,
+                };
+            }
 
             ItemsParent = GetObjectByTag(Tags.ItemsParent).transform;
             cells = GetObjectByTag(Tags.CellsParent).GetComponentsInChildren<Cell>();

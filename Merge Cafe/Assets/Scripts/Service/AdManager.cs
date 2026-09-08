@@ -1,4 +1,5 @@
 using Gameplay.Tutorial;
+using System;
 using UnityEngine;
 using YG;
 
@@ -6,22 +7,34 @@ namespace Service
 {
     public class AdManager : MonoBehaviour
     {
-        [SerializeField] private bool _enabled;
+        public static AdManager Instance { get; private set; }
 
-        public void ShowRewarded()
+        private Action OnRewardAction;
+
+        private void Awake()
         {
-            if (!_enabled || !TutorialSystem.TutorialDone)
+            Instance = this;
+            YandexGame.RewardVideoEvent += OnReward;
+        }
+
+        public void ShowRewarded(Action onComplete = null)
+        {
+            if (!GameStorage.Instance.EnableSDK || !TutorialSystem.TutorialDone)
                 return;
-            //YandexSDK.instance.ShowRewarded("O");
+            OnRewardAction = onComplete;
             YandexGame.RewVideoShow(0);
         }
 
         public void ShowInterstitial()
         {
-            if (!_enabled || !TutorialSystem.TutorialDone)
+            if (!GameStorage.Instance.EnableSDK || !TutorialSystem.TutorialDone)
                 return;
-            //YandexSDK.instance.ShowInterstitial();
             YandexGame.FullscreenShow();
+        }
+
+        private void OnReward(int _)
+        {
+            OnRewardAction?.Invoke();
         }
     }
 }

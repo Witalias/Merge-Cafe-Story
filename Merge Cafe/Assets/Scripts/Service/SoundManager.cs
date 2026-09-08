@@ -14,8 +14,8 @@ namespace Service
         [SerializeField] private TypedAudio[] _clips;
 
         private AudioSource _audioSource;
-        private Dictionary<Sound, AudioClip[]> _sounds = new Dictionary<Sound, AudioClip[]>();
-        private readonly Dictionary<Sound, AudioSource> _playingSounds = new Dictionary<Sound, AudioSource>();
+        private Dictionary<Sound, AudioClip[]> _sounds = new();
+        private readonly Dictionary<Sound, AudioSource> _playingSounds = new();
 
         public void Save()
         {
