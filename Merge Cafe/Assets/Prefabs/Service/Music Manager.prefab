@@ -32,7 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &4913752384453248068
 AudioSource:
@@ -145,9 +145,9 @@ MonoBehaviour:
   _music:
   - Type: 0
     Clips:
-    - {fileID: 8300000, guid: d38fe25a17287894e832b59e8fc1f0ca, type: 3}
-    - {fileID: 8300000, guid: db3ac92bbe19a69418339a2188a65b0a, type: 3}
-    - {fileID: 8300000, guid: c102b6e30df5d274baac2312f2607eb1, type: 3}
+    - {fileID: 8300000, guid: 52e6d6c49191ba848bfe1bd3bad03a0b, type: 3}
+    - {fileID: 8300000, guid: 14b3ded3ca7429f47bef9ced69158e4a, type: 3}
+    - {fileID: 8300000, guid: 07480560d0d2dd24faee83c3f792cda5, type: 3}
 --- !u!114 &8278951589154435814
 MonoBehaviour:
   m_ObjectHideFlags: 0

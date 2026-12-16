@@ -32,7 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &7508833704888768025
 AudioSource:
@@ -145,16 +145,15 @@ MonoBehaviour:
   _clips:
   - Type: 1
     Clips:
-    - {fileID: 8300000, guid: cca5c9f0aeacd254b97a6cb4281e6d09, type: 3}
-    - {fileID: 8300000, guid: 7e411bc82e8d8ca4e9ecae8a80d0db91, type: 3}
-    - {fileID: 8300000, guid: 1d3c40f740c65494596c2980e4c5215d, type: 3}
-    - {fileID: 8300000, guid: 8f48cd8933fb0f943959fc29e0682315, type: 3}
-    - {fileID: 8300000, guid: 5b60c28ee88431947b458bbf6a0f3fc9, type: 3}
-    - {fileID: 8300000, guid: acc0988f757a39b45b499e4ba680659f, type: 3}
-    - {fileID: 8300000, guid: 68bc1d1250ad188479590b3c66130c13, type: 3}
-    - {fileID: 8300000, guid: f047f58b4f2041f4db3489722cf6a8ef, type: 3}
-    - {fileID: 8300000, guid: fc190a44fde9526439f045f3dba71c13, type: 3}
-    - {fileID: 8300000, guid: ab34371a4dcd67c44a13464d92c1cbc5, type: 3}
+    - {fileID: 8300000, guid: d2762c8b99a880241b552afa28353af9, type: 3}
+    - {fileID: 8300000, guid: 06dfab777810c4d4b97e2ff417f41a91, type: 3}
+    - {fileID: 8300000, guid: 0b75fc3945d09054c8462e70089893df, type: 3}
+    - {fileID: 8300000, guid: e01868aa7d55b5e44970e80fcf741ed9, type: 3}
+    - {fileID: 8300000, guid: e4f07f73f20b0a34586885fac060c52d, type: 3}
+    - {fileID: 8300000, guid: 79dde6824951b0d4384922cf4017a8c6, type: 3}
+    - {fileID: 8300000, guid: 0725f0836e921894c9e3a6e2f4c7db81, type: 3}
+    - {fileID: 8300000, guid: d4b913d6b54820f49a0ce11a1b8c7671, type: 3}
+    - {fileID: 8300000, guid: 0e10d6e8cac3b8d46a43cc82ae2fe823, type: 3}
   - Type: 2
     Clips:
     - {fileID: 8300000, guid: 2268f12ec58105c4992c313bdb451ee9, type: 3}
