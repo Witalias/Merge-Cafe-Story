@@ -80,7 +80,7 @@ namespace Service
         {
             if (++_currentIndex >= _musicDictionary[_currentMusic].Length)
                 _currentIndex = 0;
-            yield return new WaitForSeconds(30f);
+            yield return new WaitForSeconds(1f);
             if (!_audioSource.isPlaying)
                 PlayMusic(_currentIndex);
         }

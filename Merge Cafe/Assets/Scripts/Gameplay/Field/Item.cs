@@ -392,8 +392,9 @@ namespace Gameplay.Field
         private void Duplicate(Cell withCell)
         {
             Remove();
-            SoundManager.Instanse.Play(Sound.Merge, null, withCell.Item.Stats.Level);
-            _currentCell.CreateItem(GameStorage.Instance.GetItem(withCell.Item.Stats.Type, withCell.Item.Stats.Level - 1), withCell.transform.position);
+            SoundManager.Instanse.Play(Sound.Merge, null, withCell.Item.Stats.Level - 1);
+            withCell.Item.SetActiveParticles(false);
+            _currentCell.CreateItem(GameStorage.Instance.GetItem(withCell.Item.Stats.Type, withCell.Item.Stats.Level), withCell.transform.position);
         }
 
         private IEnumerator Shake()

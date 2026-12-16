@@ -3,6 +3,7 @@ using Gameplay;
 using Gameplay.Counters;
 using Gameplay.Field;
 using Gameplay.ItemGenerators;
+using Gameplay.Tutorial;
 using Service;
 using System;
 using UnityEngine;
@@ -35,6 +36,7 @@ namespace EventHandlers
             Upgradable.CursorLeftGenerator += _informationWindow.Hide;
             StarCounter.CursorHoveredItem += OnCursorHoveredItem;
             StarCounter.CursorLeftItem += _informationWindow.Hide;
+            TutorialSystem.TutorialStarted += _informationWindow.Hide;
         }
 
         private void OnDisable()
@@ -46,6 +48,7 @@ namespace EventHandlers
             Upgradable.CursorLeftGenerator -= _informationWindow.Hide;
             StarCounter.CursorHoveredItem -= OnCursorHoveredItem;
             StarCounter.CursorLeftItem -= _informationWindow.Hide;
+            TutorialSystem.TutorialStarted -= _informationWindow.Hide;
         }
 
         private void OnCursorHoveredItem(ItemType type, int level)

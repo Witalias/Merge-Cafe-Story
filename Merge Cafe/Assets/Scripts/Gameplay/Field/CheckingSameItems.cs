@@ -26,6 +26,9 @@ namespace Gameplay.Field
             var waitDelay = new WaitForSeconds(_checkingDelay);
             while (true)
             {
+                while (ItemsManager.Instance != null && ItemsManager.Instance.CapturedItem != null)
+                    yield return waitDelay;
+
                 for (var i = 0; i < _cells.Length; ++i)
                 {
                     if (!IsItem(i))

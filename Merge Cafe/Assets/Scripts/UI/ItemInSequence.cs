@@ -93,6 +93,7 @@ namespace UI
 
         private void Start()
         {
+            HideReward();
             _storage = GameStorage.Instance;
         }
 
