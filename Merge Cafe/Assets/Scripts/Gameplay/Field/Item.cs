@@ -171,10 +171,13 @@ namespace Gameplay.Field
             if (!GameStorage.Instance.IsItemMaxLevel(Stats.Type, Stats.Level))
             {
                 var capturedItem = ItemsManager.Instance.CapturedItem;
-                if (capturedItem != null && capturedItem != this &&
-                    ((capturedItem.Stats.Level == Stats.Level && (capturedItem.Stats.Type == Stats.Type || _storage.IsCombinatingWith(Stats.Type, capturedItem.Stats.Type))) ||
-                    (capturedItem.Stats.Type == ItemType.Duplicator && !Stats.Special)))
+                if (capturedItem != null && capturedItem != this && (
+                    (capturedItem.Stats.Level == Stats.Level && !_storage.IsItemMaxLevel(Stats.Type, Stats.Level) && (capturedItem.Stats.Type == Stats.Type || _storage.IsCombinatingWith(Stats.Type, capturedItem.Stats.Type))) ||
+                    (capturedItem.Stats.Type == ItemType.Duplicator && !Stats.Special && !_storage.IsItemMaxLevel(Stats.Type, Stats.Level)) ||
+                    (capturedItem.Stats.Type == ItemType.Scissors && !Stats.Special && Stats.Level > 1)))
+                {
                     SetActiveParticles(true);
+                }
             }
         }
 
@@ -306,7 +309,6 @@ namespace Gameplay.Field
         {
             if (cell == null || _currentCell == cell)
             {
-                //SoundManager.Instanse.Play(_storage.GetItem(Stats.Type, Stats.Level).PutSound, null);
                 return;
             }
             else if (cell.Empty)
@@ -327,12 +329,20 @@ namespace Gameplay.Field
                 else
                     WrongLevelForCombinating?.Invoke();
             }
-            else if (Stats.Type == ItemType.Duplicator && !cell.Item.Stats.Special)
+            else if (Stats.Type == ItemType.Duplicator && !cell.Item.Stats.Special &&
+                !_storage.IsItemMaxLevel(cell.Item.Stats.Type, cell.Item.Stats.Level))
             {
                 Duplicate(cell);
             }
+            else if (Stats.Type == ItemType.Scissors && !cell.Item.Stats.Special &&
+                cell.Item.Stats.Level > 1)
+            {
+                Cut(cell);
+            }
             else if (Stats.Movable && cell.Item.Stats.Movable)
+            {
                 Swap(cell);
+            }
         }
 
         private void Move(Cell toCell)
@@ -392,9 +402,30 @@ namespace Gameplay.Field
         private void Duplicate(Cell withCell)
         {
             Remove();
-            SoundManager.Instanse.Play(Sound.Merge, null, withCell.Item.Stats.Level - 1);
+            SoundManager.Instanse.Play(Sound.Merge, null, withCell.Item.Stats.Level - 2);
             withCell.Item.SetActiveParticles(false);
             _currentCell.CreateItem(GameStorage.Instance.GetItem(withCell.Item.Stats.Type, withCell.Item.Stats.Level), withCell.transform.position);
+        }
+
+        private void Cut(Cell withCell)
+        {
+            var emptyCell = _storage.GetRandomEmptyCell(true);
+            if (emptyCell == null)
+            {
+                withCell.Item.SetActiveParticles(false);
+                return;
+            }
+
+            SoundManager.Instanse.Play(Sound.Scissors, null);
+            var targetItem = _storage.GetItem(withCell.Item.Stats.Type, withCell.Item.Stats.Level - 1);
+            var targetPosition = withCell.transform.position;
+
+            Remove();
+            withCell.Item.Remove();
+
+            withCell.CreateItem(targetItem, targetPosition);
+            emptyCell.CreateItem(targetItem, targetPosition);
+            _currentCell.CreateItem(targetItem, targetPosition);
         }
 
         private IEnumerator Shake()

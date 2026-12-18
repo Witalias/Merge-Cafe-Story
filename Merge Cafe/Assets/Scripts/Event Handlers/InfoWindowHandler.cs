@@ -135,11 +135,9 @@ namespace EventHandlers
             else if (type == ItemType.Box)
             {
                 if (maxLevel)
-                    instruction = $"{Translation.GetBoxInfoPart(language, 3)}.";
-                else if (level == 2)
-                    instruction = $"{Translation.GetBoxInfoPart(language, 2)}<color=#{highlightColor}>«{nextDescription.Title}»</color>.";
-                else if (level == 1)
-                    instruction = $"{Translation.GetBoxInfoPart(language, 1)}<color=#{highlightColor}>«{nextDescription.Title}»</color>.";
+                    instruction = $"{Translation.GetBoxInfoPart(language, level)}.";
+                else
+                    instruction = $"{Translation.GetBoxInfoPart(language, level)}<color=#{highlightColor}>«{nextDescription.Title}»</color>.";
             }
             else if (type == ItemType.Energy)
             {
@@ -172,16 +170,21 @@ namespace EventHandlers
                 if (language == Language.Russian)
                 {
                     instruction = $"{parts[0]} <color=#{highlightColor}>{count} " +
-                        $"{Translation.PluralizeWord(count, "заказа", "заказов", "заказов")}</color>";
+                        $"{Translation.PluralizeWord(count, "заказа", "заказов", "заказов")}</color>.";
                 }
                 else
                 {
-                    instruction = $"{parts[0]} <color=#{highlightColor}>{count} {parts[1]}{(count > 1 ? "s" : "")}</color>";
+                    instruction = $"{parts[0]} <color=#{highlightColor}>{count} {parts[1]}{(count > 1 ? "s" : "")}</color>.";
                 }
                 if (maxLevel)
                     instruction += ".";
                 else
                     instruction += $", {parts[2]}.";
+            }
+            else if (type == ItemType.Scissors)
+            {
+                var parts = Translation.GetScissorsInfoPart(language);
+                instruction = $"{parts[0]} <color=#{highlightColor}>{parts[1]}</color> {parts[2]}.";
             }
             else
             {

@@ -104,7 +104,7 @@ namespace Gameplay.Field
         private void GetItem()
         {
             ClickedOpen?.Invoke();
-            if (!GameStorage.Instance.HasEmptyCells(true))
+            if (!GameStorage.Instance.HasEmptyCell(true))
                 return;
 
             var nextItem = _content[Random.Range(0, _content.Count)];

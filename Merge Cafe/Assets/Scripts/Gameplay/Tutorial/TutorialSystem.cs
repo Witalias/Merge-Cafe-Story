@@ -670,7 +670,7 @@ namespace Gameplay.Tutorial
         private IEnumerator StepBox1OpenBox()
         {
             yield return new WaitForSeconds(0.5f);
-            if (!GameStorage.Instance.HasEmptyCells())
+            if (!GameStorage.Instance.HasEmptyCell())
             {
                 _tutorialItems.Add((ItemType.Box, 2));
                 EndTutorialMode();

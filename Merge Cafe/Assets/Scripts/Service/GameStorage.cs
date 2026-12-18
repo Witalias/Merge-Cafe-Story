@@ -5,6 +5,7 @@ using Gameplay.Field;
 using Gameplay.ItemGenerators;
 using System.Linq;
 using YG;
+using UnityEngine.Assertions;
 
 namespace Service
 {
@@ -56,6 +57,7 @@ namespace Service
         private readonly Dictionary<ItemType, Dictionary<int, Sprite>> _itemSprites = new();
 
         public static event System.Action NoEmptyCells;
+        public static event System.Action NotEnoughEmptyCells;
 
         public Language Language { get; set; } = Language.English;
 
@@ -204,6 +206,24 @@ namespace Service
             return emptyCells[Random.Range(0, emptyCells.Count)];
         }
 
+        private Cell[] GetRandomEmptyCells(int count, bool showMessageIfNotEnoughEmpty = false)
+        {
+            Assert.IsTrue(count > 0);
+            var emptyCells = new List<Cell>();
+            for (var i = 0; i < count; i++)
+            {
+                if (cells[i].Empty)
+                    emptyCells.Add(cells[i]);
+            }
+            if (emptyCells.Count < count)
+            {
+                if (showMessageIfNotEnoughEmpty)
+                    NotEnoughEmptyCells?.Invoke();
+                return null;
+            }
+            return emptyCells.ToArray();
+        }
+
         public Item[] GetItemsOnField(ItemType type, int level, int count)
         {
             if (count <= 0)
@@ -262,7 +282,9 @@ namespace Service
             return result;
         }
 
-        public bool HasEmptyCells(bool showMessageIfNoEmpty = false) => GetFirstEmptyCell(showMessageIfNoEmpty) != null;
+        public bool HasEmptyCell(bool showMessageIfNoEmpty = false) => GetFirstEmptyCell(showMessageIfNoEmpty) != null;
+
+        public bool HasEmptyCells(int count, bool showMessageIfNotEnoughEmpty = false) => GetRandomEmptyCells(count, showMessageIfNotEnoughEmpty) != null;
 
         public bool IsCombinatingWith(ItemType current, ItemType with)
         {

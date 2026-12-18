@@ -44,6 +44,7 @@ namespace Enums
         TrashCan,
         OpenWindow,
         CloseWindow,
-        BoxOpen
+        BoxOpen,
+        Scissors,
     }
 }

@@ -24,6 +24,7 @@ namespace Enums
         Doubler,
         Blender,
         Juice,
-        Cocktail
+        Cocktail,
+        Scissors,
     }
 }

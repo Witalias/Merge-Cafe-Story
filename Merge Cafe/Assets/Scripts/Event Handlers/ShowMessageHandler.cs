@@ -23,6 +23,7 @@ namespace EventHandlers
             Item.CannotBeThrownAway += ShowCannotBeThrownAway;
             Item.WrongLevelForCombinating += ShowWrongLevelForCombination;
             GameStorage.NoEmptyCells += ShowNoEmptyCells;
+            GameStorage.NotEnoughEmptyCells += ShowNotEnoughEmptyCells;
             TrashCan.TrashCanClicked += ShowDragItemToTrashCan;
             Upgradable.Upgraded += ShowUpgraded;
             PurchaseButton.NotEnoughBrilliants += ShowNotEnoughBrilliants;
@@ -35,6 +36,7 @@ namespace EventHandlers
             Item.CannotBeThrownAway -= ShowCannotBeThrownAway;
             Item.WrongLevelForCombinating -= ShowWrongLevelForCombination;
             GameStorage.NoEmptyCells -= ShowNoEmptyCells;
+            GameStorage.NotEnoughEmptyCells -= ShowNotEnoughEmptyCells;
             TrashCan.TrashCanClicked -= ShowDragItemToTrashCan;
             Upgradable.Upgraded -= ShowUpgraded;
             PurchaseButton.NotEnoughBrilliants -= ShowNotEnoughBrilliants;
@@ -50,6 +52,11 @@ namespace EventHandlers
         private void ShowNoEmptyCells()
         {
             _message.Show(Translation.GetMessageText(GameStorage.Instance.Language, MessageType.NoEmptyCells));
+        }
+
+        private void ShowNotEnoughEmptyCells()
+        {
+            _message.Show(Translation.GetMessageText(GameStorage.Instance.Language, MessageType.NotEnoughEmptyCells));
         }
 
         private void ShowCannotBeThrownAway()

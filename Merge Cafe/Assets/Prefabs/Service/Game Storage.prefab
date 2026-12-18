@@ -32,7 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: -1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2737563057547967186
 MonoBehaviour:
@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _loadData: 1
+  _enableSDK: 0
   _cheats: 0
   _starsCount: 0
   _brilliantsCount: 0
@@ -582,6 +583,10 @@ MonoBehaviour:
       TakeSound: 21
       PutSound: 22
       ShakeAnimation: 0
+    - Icon: {fileID: 21300000, guid: 771c989593cc38949be531c255a78656, type: 3}
+      TakeSound: 34
+      PutSound: 35
+      ShakeAnimation: 0
     - Icon: {fileID: 21300000, guid: 8ee4f6aba9bf24f41aa8350f70ffebc5, type: 3}
       TakeSound: 34
       PutSound: 35
@@ -647,6 +652,15 @@ MonoBehaviour:
       PutSound: 20
       ShakeAnimation: 1
     - Icon: {fileID: 21300000, guid: 8329457cee960484c869f56ff7351561, type: 3}
+      TakeSound: 19
+      PutSound: 20
+      ShakeAnimation: 1
+  - Type: 23
+    Throwable: 1
+    Movable: 1
+    Special: 1
+    Items:
+    - Icon: {fileID: 21300000, guid: ae6ad922ed75c78458318038f9c87a8d, type: 3}
       TakeSound: 19
       PutSound: 20
       ShakeAnimation: 1

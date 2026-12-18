@@ -42,7 +42,7 @@ namespace Gameplay.Field
                 NoOrderPoints?.Invoke();
                 return;
             }
-            if (!GameStorage.Instance.HasEmptyCells(true))
+            if (!GameStorage.Instance.HasEmptyCell(true))
                 return;
 
             _item.Remove();

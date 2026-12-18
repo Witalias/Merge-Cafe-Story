@@ -38,6 +38,7 @@ namespace Service
                 [ItemType.Box] = new()
                 {
                     [1] = new ItemDescription("Paper", "Contract for the delivery of uh... goods. What? We don't even know ourselves."),
+                    [1] = new ItemDescription("Сardboard", ""),
                     [2] = new ItemDescription("Box", "Maybe I'm lucky?"),
                     [3] = new ItemDescription("Gift box", "For you."),
                 },
@@ -225,6 +226,10 @@ namespace Service
                     [1] = new ItemDescription("Doubler", ""),
                     [2] = new ItemDescription("Doubler", ""),
                     [3] = new ItemDescription("Doubler", "")
+                },
+                [ItemType.Scissors] = new()
+                {
+                    [1] = new ItemDescription("Scissors", "")
                 }
             },
             [Language.Russian] = new()
@@ -258,6 +263,7 @@ namespace Service
                 [ItemType.Box] = new()
                 {
                     [1] = new ItemDescription("Бумага", "Контракт на доставку эм... товара. Какого? Мы и сами не знаем."),
+                    [1] = new ItemDescription("Картон", ""),
                     [2] = new ItemDescription("Коробка", "А может мне повезёт?"),
                     [3] = new ItemDescription("Подарочная коробка", "Для тебя."),
                 },
@@ -445,6 +451,10 @@ namespace Service
                     [1] = new ItemDescription("Удвоитель", ""),
                     [2] = new ItemDescription("Удвоитель", ""),
                     [3] = new ItemDescription("Удвоитель", "")
+                },
+                [ItemType.Scissors] = new()
+                {
+                    [1] = new ItemDescription("Ножницы", "")
                 }
             }
         };
@@ -588,7 +598,8 @@ namespace Service
                 [MessageType.MaxLevel] = "Max level",
                 [MessageType.Upgraded] = "UPGRADED",
                 [MessageType.NoOrderPoints] = "There are no available orders",
-                [MessageType.NoEmptyCells] = "There are no free cells",
+                [MessageType.NoEmptyCells] = "There are no empty cells",
+                [MessageType.NotEnoughEmptyCells] = "Not enough empty cells",
                 [MessageType.DragItemToTrashCan] = "Drag an unnecessary item",
                 [MessageType.CannotBeThrownAway] = "This item cannot be thrown away",
                 [MessageType.NotEnougthBrilliants] = "Not enough crystals",
@@ -600,6 +611,7 @@ namespace Service
                 [MessageType.Upgraded] = "УЛУЧШЕНО",
                 [MessageType.NoOrderPoints] = "Нет доступных заказов",
                 [MessageType.NoEmptyCells] = "Нет свободных ячеек",
+                [MessageType.NotEnoughEmptyCells] = "Не хватает свободных ячеек",
                 [MessageType.DragItemToTrashCan] = "Перетащите ненужный предмет",
                 [MessageType.CannotBeThrownAway] = "Этот предмет нельзя выбросить",
                 [MessageType.NotEnougthBrilliants] = "Не хватает кристаллов",
@@ -732,14 +744,16 @@ namespace Service
             [Language.English] = new()
             {
                 [1] = "Merge to get ",
-                [2] = "Click to get a random item needed to complete the order, or merge to get ",
-                [3] = "Click to get the maximum level item needed to complete the order"
+                [2] = "Merge to get ",
+                [3] = "Click to get a random item needed to complete the order, or merge to get ",
+                [4] = "Click to get the maximum level item needed to complete the order"
             },
             [Language.Russian] = new()
             {
                 [1] = "Объедини, чтобы получить ",
-                [2] = "Нажми, чтобы получить случайный предмет, необходимый для выполнения заказа, или объедини, чтобы получить ",
-                [3] = "Нажми, чтобы получить предмет максимального уровня, необходимый для выполнения заказа"
+                [2] = "Объедини, чтобы получить ",
+                [3] = "Нажми, чтобы получить случайный предмет, необходимый для выполнения заказа, или объедини, чтобы получить ",
+                [4] = "Нажми, чтобы получить предмет максимального уровня, необходимый для выполнения заказа"
             },
         };
 
@@ -812,6 +826,22 @@ namespace Service
             [Language.Russian] = new()
             {
                 [1] = "Перетащи на предмет (который нужен только для выполнения заказов), чтобы сделать его копию"
+            },
+        };
+
+        private static Dictionary<Language, string[]> _scissorsInfo = new()
+        {
+            [Language.English] = new[]
+            {
+                "Drag on an item (which is only needed to fulfill orders) to split it into",
+                "3 items",
+                "of the previous level",
+            },
+            [Language.Russian] = new[]
+            {
+                "Перетащи на предмет (который нужен только для выполнения заказов), чтобы разделить его на",
+                "3 предмета",
+                "предыдущего уровня",
             },
         };
 
@@ -901,6 +931,8 @@ namespace Service
         public static string GetClickText(Language language) => _clickTexts[language];
 
         public static string GetDuplicatorInfoPart(Language language, int level) => _duplicatorInfo[language][level];
+
+        public static string[] GetScissorsInfoPart(Language language) => _scissorsInfo[language];
 
         public static string[] GetDoublerInfoParts(Language language) => _doublerInfo[language];
 

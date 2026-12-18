@@ -305,6 +305,9 @@ MonoBehaviour:
     Clips:
     - {fileID: 8300000, guid: cec48dc7ae5080b4587201e596ac77ff, type: 3}
     - {fileID: 8300000, guid: 921973f6fa39f7449bdabea5762a53a6, type: 3}
+  - Type: 43
+    Clips:
+    - {fileID: 8300000, guid: 49f45e4f845731d4e883216255ee4466, type: 3}
 --- !u!114 &347023153144526518
 MonoBehaviour:
   m_ObjectHideFlags: 0

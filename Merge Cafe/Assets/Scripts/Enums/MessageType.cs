@@ -7,5 +7,6 @@ public enum MessageType
     Upgraded,
     WrongLevelForCombinating,
     NotEnougthBrilliants,
-    NoOrderPoints
+    NoOrderPoints,
+    NotEnoughEmptyCells,
 }
